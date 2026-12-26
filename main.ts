@@ -22,6 +22,9 @@ function validate(text: string): void {
   if (text.trim().length === 0) {
     throw new Error("entry must not be only white space");
   }
+  if (text !== text.trim()) {
+    throw new Error("entry must not have leading or trailing white space");
+  }
 }
 
 function writeEntry(text: string): string {
